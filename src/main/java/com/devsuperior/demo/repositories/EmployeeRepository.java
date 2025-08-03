@@ -15,6 +15,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 	List<Employee> searchAll();
 	
 	@Query(value = "SELECT obj FROM Employee obj JOIN FETCH obj.department",
-			countQuery = "SELECT COUNT(obj) FROM Employee obj JOIN obj.department")
+			countQuery = "SELECT COUNT(obj) FROM Employee obj JOIN obj.department") // corrige erro/exception/conflito com a paginação, é necessario ter o countQuery, é passado para JPA a quantidade de elementos para buscar
 	Page<Employee> searchAll(Pageable pageable);
 }
